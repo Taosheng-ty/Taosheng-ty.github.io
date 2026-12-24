@@ -1,0 +1,236 @@
+/* ==========================================================================
+   Custom styles for the home page (Tao Yang)
+   ========================================================================== */
+
+$accent          : #1f5fbf;
+$accent-soft     : #e8f0fb;
+$ink             : #1f2933;
+$ink-muted       : #616e7c;
+$line            : #e4e7eb;
+
+.page__content {
+  color: $ink;
+  line-height: 1.7;
+}
+
+/* Hero ------------------------------------------------------------------ */
+.hero {
+  margin: 0 0 2.25em;
+  padding-bottom: 1.75em;
+  border-bottom: 1px solid $line;
+
+  &__eyebrow {
+    display: inline-block;
+    margin-bottom: 0.6em;
+    padding: 0.25em 0.75em;
+    border-radius: 999px;
+    background: $accent-soft;
+    color: $accent;
+    font-size: 0.72em;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  &__lead {
+    margin: 0 0 1em;
+    font-size: 1.15em;
+    line-height: 1.6;
+    color: $ink;
+  }
+
+  &__sub {
+    margin: 0;
+    color: $ink-muted;
+  }
+}
+
+/* Interest chips --------------------------------------------------------- */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  margin: 1.2em 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    margin: 0;
+    padding: 0.35em 0.85em;
+    border: 1px solid $line;
+    border-radius: 999px;
+    background: #fafbfc;
+    font-size: 0.82em;
+    font-weight: 500;
+    color: $ink;
+    transition: border-color 0.2s ease, background 0.2s ease;
+
+    &:hover {
+      border-color: $accent;
+      background: $accent-soft;
+    }
+  }
+}
+
+/* Section headings ------------------------------------------------------- */
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  margin: 2.25em 0 1em;
+  font-size: 1.25em;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: $ink;
+
+  &::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: $line;
+  }
+}
+
+/* News ------------------------------------------------------------------- */
+.news {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: grid;
+    grid-template-columns: 6.2em 1fr;
+    gap: 1em;
+    margin: 0;
+    padding: 0.55em 0;
+    border-bottom: 1px dashed $line;
+
+    &:last-child { border-bottom: 0; }
+  }
+
+  &__date {
+    font-family: $monospace;
+    font-size: 0.8em;
+    font-weight: 600;
+    color: $accent;
+    padding-top: 0.2em;
+    white-space: nowrap;
+  }
+}
+
+/* Timeline --------------------------------------------------------------- */
+.timeline {
+  position: relative;
+  margin: 0;
+  padding: 0 0 0 1.6em;
+  list-style: none;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0.4em;
+    bottom: 0.4em;
+    left: 0.45em;
+    width: 2px;
+    background: $line;
+  }
+
+  li {
+    position: relative;
+    margin: 0 0 1.35em;
+    padding: 0;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0.45em;
+      left: -1.6em;
+      width: 0.85em;
+      height: 0.85em;
+      border-radius: 50%;
+      border: 2px solid $accent;
+      background: #fff;
+      box-shadow: 0 0 0 3px #fff;
+    }
+
+    &.is-current::before {
+      background: $accent;
+    }
+  }
+
+  &__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35em 0.75em;
+  }
+
+  &__role {
+    font-weight: 700;
+    color: $ink;
+  }
+
+  &__org {
+    color: $ink-muted;
+    &::before { content: "·"; margin-right: 0.5em; }
+  }
+
+  &__when {
+    margin-left: auto;
+    font-family: $monospace;
+    font-size: 0.78em;
+    color: $ink-muted;
+    white-space: nowrap;
+  }
+
+  &__note {
+    margin: 0.3em 0 0;
+    font-size: 0.93em;
+    color: $ink-muted;
+  }
+}
+
+/* Awards ----------------------------------------------------------------- */
+.awards {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    position: relative;
+    margin: 0 0 0.5em;
+    padding-left: 1.4em;
+    font-size: 0.95em;
+
+    &::before {
+      content: "\f091"; /* fa-trophy */
+      font-family: "Font Awesome 5 Free";
+      font-weight: 900;
+      position: absolute;
+      left: 0;
+      top: 0.15em;
+      font-size: 0.8em;
+      color: #c9a227;
+    }
+  }
+}
+
+/* Footer note ------------------------------------------------------------ */
+.updated {
+  margin-top: 2.5em;
+  padding-top: 1em;
+  border-top: 1px solid $line;
+  font-size: 0.8em;
+  color: $ink-muted;
+}
+
+.visit-map {
+  margin-top: 1.25em;
+  opacity: 0.85;
+  img { max-width: 100%; }
+}
+
+@media (max-width: 600px) {
+  .news li { grid-template-columns: 1fr; gap: 0.1em; }
+  .timeline__when { margin-left: 0; width: 100%; }
+}
